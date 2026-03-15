@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>Pomodoro Timer</h1>
+            <p class="subtitle">Stay focused, one session at a time</p>
+        </header>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="work">Work</button>
+            <button class="mode-tab" data-mode="shortBreak">Short Break</button>
+            <button class="mode-tab" data-mode="longBreak">Long Break</button>
+        </div>
+
+        <div class="timer-container">
+            <svg class="progress-ring" viewBox="0 0 260 260">
+                <circle class="progress-ring__bg" cx="130" cy="130" r="120" />
+                <circle class="progress-ring__circle" cx="130" cy="130" r="120" />
+            </svg>
+            <div class="timer-display">
+                <span id="minutes">25</span>:<span id="seconds">00</span>
+            </div>
+        </div>
+
+        <div class="session-counter">
+            <span id="sessionCount">0</span> / 4 sessions
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+            <button id="resetBtn" class="btn btn-outline">Reset</button>
+        </div>
+
+        <div class="task-section">
+            <label for="taskInput">Current Task</label>
+            <input type="text" id="taskInput" placeholder="What are you working on?" maxlength="100">
+        </div>
+
+        <details class="settings-panel">
+            <summary>Settings</summary>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label for="workDuration">Work (min)</label>
+                    <input type="number" id="workDuration" value="25" min="1" max="120">
+                </div>
+                <div class="setting-item">
+                    <label for="shortBreakDuration">Short Break (min)</label>
+                    <input type="number" id="shortBreakDuration" value="5" min="1" max="60">
+                </div>
+                <div class="setting-item">
+                    <label for="longBreakDuration">Long Break (min)</label>
+                    <input type="number" id="longBreakDuration" value="15" min="1" max="60">
+                </div>
+            </div>
+        </details>
+
+        <details class="history-panel">
+            <summary>Session History</summary>
+            <div class="history-header">
+                <span class="history-stat">Total: <strong id="totalSessions">0</strong> sessions</span>
+                <button id="clearHistoryBtn" class="btn btn-small">Clear</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+        </details>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
